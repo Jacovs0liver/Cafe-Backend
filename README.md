@@ -4,7 +4,7 @@ API de Café para EP3 y EFT. Java 21, Spring Boot 4.1.1, Spring Data JPA, MySQL,
 
 ## Arranque en Windows
 
-1. Instala **JDK 21** (con `javac`), MySQL Server 8.4 y un navegador. Inicia el servicio MySQL. Abre una sesión SQL local como administrador (`mysql -u root -p` o MySQL Workbench). Sustituye el texto de ejemplo por una contraseña local elegida por ti; no lo copies a Git.
+1. En tu Windows 11 usa el JDK 21.0.8 y MySQL 8.4.13 ya instalados. Ejecuta el siguiente SQL una sola vez en una base de práctica nueva. Inicia el servicio MySQL. Abre una sesión SQL local como administrador (`mysql -u root -p` o MySQL Workbench). Sustituye el texto de ejemplo por una contraseña local elegida por ti; no lo copies a Git.
 
    ```sql
    CREATE DATABASE cafe CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
@@ -28,7 +28,7 @@ API de Café para EP3 y EFT. Java 21, Spring Boot 4.1.1, Spring Data JPA, MySQL,
    .\mvnw.cmd spring-boot:run
    ```
 
-   Utiliza una clave de administrador de al menos 8 caracteres y hasta 72 bytes; en el formulario de mantenimiento académico las nuevas claves admiten 4 a 10 caracteres. Conserva esta terminal y su configuración para reiniciar sin invalidar los JWT existentes. Cambiar la variable de la clave inicial después de crear la cuenta no modifica la contraseña de la BD. `.env.example` lista variables; Spring no carga ese archivo automáticamente.
+   Utiliza una clave de administrador de al menos 8 caracteres y hasta 72 bytes; en el formulario de mantenimiento académico las nuevas claves admiten 4 a 10 caracteres. Si ya existe un administrador, el inicializador conserva la cuenta incluso cuando cambia el correo configurado. Conserva esta terminal y su configuración para reiniciar sin invalidar los JWT existentes. Cambiar la variable de la clave inicial después de crear la cuenta no modifica la contraseña de la BD. `.env.example` lista variables; Spring no carga ese archivo automáticamente.
 
 3. Abre http://localhost:8089/swagger-ui/index.html y prueba `GET /api/v1/productos`. Hibernate crea las tablas; el arranque inicial agrega el catálogo y el blog de Café, y crea la cuenta de administrador solo con las variables de inicialización. Reiniciar conserva usuarios, stock y pedidos. Ahora levanta React en otra terminal.
 

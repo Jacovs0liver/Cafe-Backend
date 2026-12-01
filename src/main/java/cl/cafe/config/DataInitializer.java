@@ -80,7 +80,7 @@ public class DataInitializer implements CommandLineRunner {
                 "En este video puedes ver una preparación con V60, uno de los métodos disponibles en la tienda.",
                 "La elección depende principalmente del tipo de café que prefieras y de cuánto quieras participar en el proceso de preparación."));
         }
-        if (adminEmail.isBlank() && adminPassword.isBlank()) return;
+        if (usuarios.existsByRol(Rol.ADMINISTRADOR) || (adminEmail.isBlank() && adminPassword.isBlank())) return;
         if (adminEmail.isBlank() || !adminEmail.matches("[^@\\s]+@(duoc\\.cl|profesor\\.duoc\\.cl|gmail\\.com)")
                 || adminPassword.length() < 8 || adminPassword.isBlank()
                 || adminPassword.getBytes(StandardCharsets.UTF_8).length > 72)
